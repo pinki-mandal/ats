@@ -1,0 +1,120 @@
+{
+  "C:\\Users\\Pinki\\OneDrive\\Desktop\\ats\\ats-integration-service\\serverless.yml": {
+    "versionFramework": "4.33.0",
+    "servicePath": "C:\\Users\\Pinki\\OneDrive\\Desktop\\ats\\ats-integration-service\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "ats-integration-service",
+      "org": "pinki123",
+      "app": "ats-service",
+      "frameworkVersion": "4",
+      "provider": {
+        "name": "aws",
+        "runtime": "python3.12",
+        "region": "us-east-1",
+        "environment": {
+          "ZOHO_CLIENT_ID": "${env:ZOHO_CLIENT_ID}",
+          "ZOHO_CLIENT_SECRET": "<REDACTED>",
+          "ZOHO_REFRESH_TOKEN": "<REDACTED>",
+          "ZOHO_BASE_URL": "${env:ZOHO_BASE_URL}"
+        }
+      },
+      "plugins": [
+        "serverless-offline"
+      ],
+      "useDotenv": true,
+      "functions": {
+        "getJobs": {
+          "handler": "src/handlers/jobs.handler",
+          "events": [
+            {
+              "http": {
+                "path": "jobs",
+                "method": "get",
+                "cors": true
+              }
+            }
+          ]
+        },
+        "createJob": {
+          "handler": "src/handlers/create_job.handler",
+          "events": [
+            {
+              "http": {
+                "path": "jobs",
+                "method": "post",
+                "cors": true
+              }
+            }
+          ]
+        },
+        "createCandidate": {
+          "handler": "src/handlers/candidates.handler",
+          "events": [
+            {
+              "http": {
+                "path": "candidates",
+                "method": "post",
+                "cors": true
+              }
+            }
+          ]
+        },
+        "getApplications": {
+          "handler": "src/handlers/applications.handler",
+          "events": [
+            {
+              "http": {
+                "path": "applications",
+                "method": "get",
+                "cors": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "python3.12",
+      "region": "us-east-1",
+      "environment": {
+        "ZOHO_CLIENT_ID": "${env:ZOHO_CLIENT_ID}",
+        "ZOHO_CLIENT_SECRET": "<REDACTED>",
+        "ZOHO_REFRESH_TOKEN": "<REDACTED>",
+        "ZOHO_BASE_URL": "${env:ZOHO_BASE_URL}"
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": true,
+      "requiredAuthentication": true,
+      "orgFeaturesInUse": {
+        "providers": false,
+        "monitoring": false
+      },
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": "jr38n0r2Q3gWpk545N",
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "error": {
+      "message": "Cannot resolve '${env:ZOHO_CLIENT_ID}' variable at 'provider.environment.ZOHO_CLIENT_ID'. No value is available for this variable, and no default value was provided. Please check your variable definitions or provide a default value.",
+      "stack": "Error: Cannot resolve '${env:ZOHO_CLIENT_ID}' variable at 'provider.environment.ZOHO_CLIENT_ID'. No value is available for this variable, and no default value was provided. Please check your variable definitions or provide a default value.\n    at _ResolverManager.resolve (file:///C:/Users/Pinki/.serverless/releases/4.33.0/package/dist/sf-core.js:897:32354)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async #handlePlaceholderNode (file:///C:/Users/Pinki/.serverless/releases/4.33.0/package/dist/sf-core.js:897:30532)\n    at async file:///C:/Users/Pinki/.serverless/releases/4.33.0/package/dist/sf-core.js:897:28376\n    at async processNodeAndHandleCompletion (file:///C:/Users/Pinki/.serverless/releases/4.33.0/package/dist/sf-core.js:897:16763)",
+      "code": "MISSING_VARIABLE_RESULT"
+    },
+    "serviceRawFile": "service: ats-integration-service\r\norg: pinki123\r\napp: ats-service\r\n\r\n\r\n\r\nframeworkVersion: '4'\r\n\r\nprovider:\r\n  name: aws\r\n  runtime: python3.12\r\n  region: us-east-1\r\n  environment:\r\n    ZOHO_CLIENT_ID: ${env:ZOHO_CLIENT_ID}\r\n    ZOHO_CLIENT_SECRET: ${env:ZOHO_CLIENT_SECRET}\r\n    ZOHO_REFRESH_TOKEN: ${env:ZOHO_REFRESH_TOKEN}\r\n    ZOHO_BASE_URL: ${env:ZOHO_BASE_URL}\r\n\r\nplugins:\r\n  - serverless-offline\r\n\r\nuseDotenv: true\r\n\r\nfunctions:\r\n  getJobs:\r\n    handler: src/handlers/jobs.handler\r\n    events:\r\n      - http:\r\n          path: jobs\r\n          method: get\r\n          cors: true\r\n\r\n  createJob:\r\n    handler: src/handlers/create_job.handler\r\n    events:\r\n      - http:\r\n          path: jobs\r\n          method: post\r\n          cors: true\r\n\r\n  createCandidate:\r\n    handler: src/handlers/candidates.handler\r\n    events:\r\n      - http:\r\n          path: candidates\r\n          method: post\r\n          cors: true\r\n\r\n  getApplications:\r\n    handler: src/handlers/applications.handler\r\n    events:\r\n      - http:\r\n          path: applications\r\n          method: get\r\n          cors: true",
+    "command": [
+      "offline"
+    ],
+    "options": {},
+    "orgId": "a980e4c6-c6b5-49fd-beb8-25a4a3e680b1",
+    "orgName": "pinki123",
+    "userId": "wBPJ3lXq8rj8MZRjxW",
+    "userName": "pinki123",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}
